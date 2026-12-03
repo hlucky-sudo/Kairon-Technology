@@ -52,12 +52,7 @@
     <!-- Icon Font Stylesheet -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
-
-    <!-- Libraries Stylesheet -->
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-
-    <!-- Customized Bootstrap Stylesheet -->
+<!-- Customized Bootstrap Stylesheet -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Custom Stylesheet -->
@@ -65,11 +60,6 @@
 </head>
 
 <body>
-    <!-- Spinner Start -->
-    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-        <div class="spinner"></div>
-    </div>
-    <!-- Spinner End -->
 <!-- Navbar & Carousel Start -->
     <div class="container-fluid position-relative p-0">
         <nav class="navbar navbar-expand-lg navbar-dark px-5 py-3 py-lg-0">
@@ -128,7 +118,7 @@
                                 <a href="https://kairon-agro-tech.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light py-md-3 px-md-5">Explorar demo de Kairon AgroTech</a>
                             </div>
                             <div class="hero-proof animated fadeIn">
-                                <span>Producto en desarrollo</span>
+                                <span class="preview-status">Demo en vivo · v0.x</span>
                                 <span>Demo interactiva</span>
                                 <span>Arquitectura reutilizable</span>
                                 <span>Visión sectorial</span>
@@ -257,7 +247,7 @@
                 <div class="col-lg-4">
                     <div class="product-card h-100">
                         <div class="product-preview">
-                            <span>Producto en desarrollo</span>
+                            <span class="preview-status">Demo en vivo · v0.x</span>
                             <strong>Intelligence OS</strong>
                             <small>Empresas que aprenden</small>
                         </div>
@@ -275,7 +265,7 @@
                 <div class="col-lg-4">
                     <div class="product-card h-100">
                         <div class="product-preview agro-preview">
-                            <span>Prototipo sectorial</span>
+                            <span class="preview-status">Demo en vivo · AgroOS</span>
                             <strong>Kairon AgroTech</strong>
                             <small>Fincas que aprenden</small>
                         </div>
@@ -290,7 +280,7 @@
                 <div class="col-lg-4">
                     <div class="product-card h-100">
                         <div class="product-preview future-preview">
-                            <span>Arquitectura futura</span>
+                            <span class="preview-status">Núcleo modular</span>
                             <strong>Future Systems</strong>
                             <small>Sectores que aprenderán</small>
                         </div>
@@ -318,6 +308,11 @@
                     <p class="mb-4">Kairon Technology desarrolla capas de inteligencia operativa que conectan personas, procesos, datos, documentos, sensores, herramientas y automatizaciones.</p>
                     <p class="mb-4">Cada producto del ecosistema Kairon adapta esta filosofía a un sector concreto: empresas, agricultura y futuros sistemas para agua, turismo, industria y comunidades.</p>
                     <a href="index.html#productos" class="btn btn-primary py-3 px-5">Explorar productos</a>
+                    <div class="demo-strip">
+                        <div class="demo-metric"><strong>2 demos activas</strong><span>Intelligence OS &amp; AgroOS</span></div>
+                        <div class="demo-metric"><strong>Memoria + RAG</strong><span>Contexto operativo propio</span></div>
+                        <div class="demo-metric"><strong>Arquitectura común</strong><span>Escalable a nuevos sectores</span></div>
+                    </div>
                 </div>
                 <div class="col-lg-6">
                     <div class="system-map">
@@ -648,7 +643,7 @@
             <div class="row justify-content-end">
                 <div class="col-lg-8 col-md-6">
                     <div class="d-flex align-items-center justify-content-center" style="min-height: 64px;">
-                        <div class="footer-legal-copy"><p class="mb-1">&copy; 2026 Kairon Technology · Murcia, España</p><p class="mb-0 footer-template-credit">Template base: <a href="https://htmlcodex.com" target="_blank" rel="noopener noreferrer">HTML Codex</a></p></div>
+                        <div class="footer-legal-copy"><p class="mb-0">&copy; 2026 Kairon Technology · Sistemas Operativos Inteligentes · Murcia, España</p></div>
                     </div>
                 </div>
             </div>
@@ -662,16 +657,9 @@
 
 
     <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/counterup/counterup.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-
-    <!-- Main Javascript -->
-    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js" defer></script>
+<!-- Main Javascript -->
+        <script src="js/main.js" defer></script>
 </body>
 
 </html>

@@ -191,10 +191,12 @@ h6,
     color: var(--primary);
 }
 
+.navbar-dark .navbar-brand .brand-title,
 .navbar-dark .navbar-brand h1 {
     color: #FFFFFF;
 }
 
+.navbar-brand .brand-title,
 .navbar-brand h1 {
     font-size: 1.55rem;
     letter-spacing: 0;
@@ -219,6 +221,7 @@ h6,
         color: var(--dark);
     }
 
+    .navbar-dark .navbar-brand .brand-title,
     .navbar-dark .navbar-brand h1 {
         color: var(--primary);
         font-size: 1.25rem;
@@ -261,6 +264,7 @@ h6,
         display: none;
     }
 
+    .sticky-top.navbar-dark .navbar-brand .brand-title,
     .sticky-top.navbar-dark .navbar-brand h1 {
         color: var(--primary);
     }
@@ -282,7 +286,8 @@ h6,
     object-fit: cover;
 }
 
-.carousel-caption h1 {
+.carousel-caption h1,
+.carousel-caption h2.display-1 {
     max-width: 1040px;
     margin-left: auto;
     margin-right: auto;
@@ -330,7 +335,8 @@ h6,
         font-weight: 500 !important;
     }
 
-    .carousel-caption h1 {
+    .carousel-caption h1,
+    .carousel-caption h2.display-1 {
         font-size: 30px;
         font-weight: 600 !important;
     }
@@ -350,14 +356,16 @@ h6,
 }
 
 @media (max-width: 991.98px) {
-    .carousel-caption h1 {
+    .carousel-caption h1,
+    .carousel-caption h2.display-1 {
         font-size: 2.75rem;
         line-height: 1.12;
     }
 }
 
 @media (max-width: 576px) {
-    .carousel-caption h1 {
+    .carousel-caption h1,
+    .carousel-caption h2.display-1 {
         font-size: 30px;
         line-height: 1.18;
     }
@@ -667,6 +675,7 @@ h6,
 }
 
 .intelligence-system h1,
+.intelligence-system h2,
 .intelligence-system h5,
 .intelligence-system p {
     color: #FFFFFF;
@@ -982,7 +991,8 @@ h6,
     text-transform: uppercase;
 }
 
-.team-intro h1 {
+.team-intro h1,
+.team-intro h2 {
     max-width: 760px;
     margin: 0 auto 24px;
     color: #0B1120;
@@ -1438,4 +1448,148 @@ h6,
     .profile-photo img {
         min-height: 320px;
     }
+}
+
+/* ==========================================================================
+   Phase 2: Modern Polish, Native Reveal, Clean Impact Grid & System Telemetry
+   ========================================================================== */
+
+.reveal-ready {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .5s ease, transform .5s ease;
+}
+
+.reveal-ready.is-revealed {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-ready {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+.back-to-top {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s ease, visibility .25s ease, transform .25s ease;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Impact cards grid (replaces OwlCarousel dependency on service & testimonial pages) */
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.impact-grid .testimonial-item {
+    margin: 0 !important;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #FFFFFF !important;
+    box-shadow: 0 10px 30px rgba(11, 17, 32, .05);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.impact-grid .testimonial-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(11, 17, 32, .09);
+}
+
+/* Product cards refinement */
+.product-card {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #FFFFFF;
+    box-shadow: 0 12px 32px rgba(11, 17, 32, .06);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(15, 118, 110, .35);
+    box-shadow: 0 20px 44px rgba(11, 17, 32, .11);
+}
+
+.product-card .product-preview {
+    position: relative;
+    padding: 28px 26px;
+    min-height: 156px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.product-card .product-preview .preview-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.product-card .product-preview .preview-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #D7F64A;
+    box-shadow: 0 0 8px rgba(215, 246, 74, .75);
+}
+
+/* Telemetry / Live Demo Bar */
+.demo-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+}
+
+.demo-metric {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .1);
+}
+
+.demo-metric strong {
+    display: block;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.demo-metric span {
+    display: block;
+    color: rgba(255, 255, 255, .68);
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+@media (max-width: 767.98px) {
+    .demo-strip {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Clean footer copyright bar */
+.footer-legal-copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 16px;
+    font-size: 14px;
 }

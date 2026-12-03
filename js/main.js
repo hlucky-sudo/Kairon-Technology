@@ -123,7 +123,8 @@
     });
 
 
-    // Contact forms: try server delivery first, then fall back to an email draft.
+    // Contact forms: deliver via FormSubmit AJAX endpoint (static-host compatible),
+    // with inline status feedback and mailto fallback if offline/blocked.
     $('.contact-mail-form').on('submit', function (event) {
         event.preventDefault();
 
@@ -140,8 +141,21 @@
         const submitButton = $(form).find('[type="submit"]');
         const originalButtonText = submitButton.text();
 
+        let $status = $(form).find('.form-status-msg');
+        if ($status.length === 0) {
+            $status = $('<div class="form-status-msg mt-3 small fw-semibold" role="status" aria-live="polite"></div>');
+            $(form).append($status);
+        }
+
+        const showStatus = function (text, isError) {
+            $status
+                .removeClass('text-success text-danger')
+                .addClass(isError ? 'text-danger' : 'text-success')
+                .text(text);
+        };
+
         if (!name || !email || !message || (form.elements.service && !service)) {
-            alert('Por favor, completa los campos obligatorios antes de enviar.');
+            showStatus('Por favor, completa los campos obligatorios antes de enviar.', true);
             return;
         }
 
@@ -159,14 +173,20 @@
         });
 
         const openMailDraft = function () {
+            showStatus('No se pudo enviar automáticamente. Abriendo tu cliente de correo...', true);
             window.location.href = 'mailto:' + recipient
                 + '?subject=' + encodeURIComponent(subjectParts.join(' - '))
                 + '&body=' + encodeURIComponent(bodyLines.join('\n'));
         };
 
-        submitButton.prop('disabled', true).text('Enviando...');
+        formData.append('_subject', 'Kairon - ' + subjectParts.join(' - '));
+        formData.append('_captcha', 'false');
+        formData.append('_template', 'table');
 
-        fetch('send-mail.php', {
+        submitButton.prop('disabled', true).text('Enviando...');
+        $status.text('');
+
+        fetch('https://formsubmit.co/ajax/' + recipient, {
             method: 'POST',
             body: formData,
             headers: {
@@ -180,10 +200,10 @@
                 return response.json();
             })
             .then(function (result) {
-                if (!result.ok) {
+                if (result.success === false || result.success === 'false') {
                     throw new Error('mail-error');
                 }
-                alert('Mensaje enviado correctamente. Te responderemos lo antes posible.');
+                showStatus('Mensaje enviado correctamente. Te responderemos lo antes posible.', false);
                 form.reset();
             })
             .catch(function () {

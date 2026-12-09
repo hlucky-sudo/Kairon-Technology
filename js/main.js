@@ -105,8 +105,8 @@
 
             if (
                 !name ||
-                !email ||
                 !message ||
+                (form.elements.email && !email) ||
                 (form.elements.company_role && !companyRole) ||
                 (form.elements.phone && !phone) ||
                 (form.elements.sector && !sector) ||
@@ -126,14 +126,14 @@
             const bodyLines = [
                 "Nombre y apellidos: " + name,
                 companyRole ? "Empresa y cargo: " + companyRole : "",
-                "Email: " + email,
-                phone ? "Teléfono: " + phone : "",
-                sector ? "Sector: " + sector : "",
-                service ? "Necesidad principal: " + service : "",
+                email ? "Email: " + email : "",
+                phone ? "Teléfono / WhatsApp / Telegram: " + phone : "",
+                sector ? "Sector o situación: " + sector : "",
+                service ? "Qué busca implantar: " + service : "",
                 teamSize ? "Tamaño de equipo: " + teamSize : "",
                 "Origen: " + source,
                 "",
-                "Descripción de operativa o reto:",
+                "Cuello de botella actual:",
                 message
             ].filter(function (line) {
                 return line !== "";

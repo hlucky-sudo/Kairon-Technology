@@ -2014,3 +2014,152 @@ h6,
 .form-rgpd-label a {
     text-decoration: underline;
 }
+
+/* ==========================================================================
+   V2 Operational Engineering Refactor: Hero Trust, Verticals, Pillars, Table, 4-Team
+   ========================================================================== */
+
+.hero-trust-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero-trust-list li {
+    color: rgba(255, 255, 255, .88);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.vertical-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin-bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.vertical-badge--live {
+    background: rgba(15, 118, 110, .12);
+    color: #0F766E;
+    border: 1px solid rgba(15, 118, 110, .25);
+}
+
+.vertical-badge--field {
+    background: rgba(215, 246, 74, .22);
+    color: #14532D;
+    border: 1px solid rgba(20, 83, 45, .20);
+}
+
+.vertical-badge--pilot {
+    background: rgba(15, 23, 42, .07);
+    color: #1E293B;
+    border: 1px solid rgba(15, 23, 42, .14);
+}
+
+.comparison-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 18px 50px rgba(15, 23, 42, .06);
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+}
+
+.comparison-table th {
+    padding: 20px 26px;
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    border-bottom: 2px solid var(--line);
+}
+
+.comparison-table th:first-child {
+    background: #F8FAFC;
+    color: #475569;
+    width: 48%;
+}
+
+.comparison-table th:last-child {
+    background: #0B1120;
+    color: #D7F64A;
+    width: 52%;
+}
+
+.comparison-table td {
+    padding: 20px 26px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.comparison-table tr:last-child td {
+    border-bottom: none;
+}
+
+.comparison-table td:first-child {
+    color: #64748B;
+    background: #FFFFFF;
+}
+
+.comparison-table td:last-child {
+    color: #0F172A;
+    font-weight: 600;
+    background: rgba(15, 118, 110, .035);
+}
+
+.team-roster--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+@media (max-width: 1199.98px) {
+    .team-roster--four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .team-roster--four {
+        grid-template-columns: 1fr;
+    }
+}
+
+.builder-photo--executive {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(215, 246, 74, .18), transparent 36%),
+        linear-gradient(135deg, #0B1120 0%, #12352F 100%);
+    color: #FFFFFF;
+}
+
+.builder-photo--executive i {
+    font-size: 38px;
+    color: #D7F64A;
+}
+
+.builder-photo--executive span {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: rgba(255, 255, 255, .76);
+}

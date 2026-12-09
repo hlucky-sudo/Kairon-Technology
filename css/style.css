@@ -1123,10 +1123,15 @@ h6,
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .builder-chips span,
-.builder-badges span {
+.builder-badges span,
+.builder-chips li,
+.builder-badges li {
     display: inline-flex;
     align-items: center;
     min-height: 30px;
@@ -1136,13 +1141,15 @@ h6,
     font-weight: 700;
 }
 
-.builder-chips span {
+.builder-chips span,
+.builder-chips li {
     border: 1px solid rgba(15, 23, 42, .08);
     background: #F8FAFC;
     color: #475569;
 }
 
-.builder-badges span {
+.builder-badges span,
+.builder-badges li {
     border: 1px solid rgba(15, 118, 110, .14);
     background: rgba(15, 118, 110, .07);
     color: #0F766E;
@@ -1816,4 +1823,194 @@ h6,
     .hero-ui-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* ==========================================================================
+   B2B Dual Positioning: Sectors, Two Speeds, 4-Step Method, Agro I+D, Partners & Legal
+   ========================================================================== */
+
+.method-grid--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+@media (max-width: 1199.98px) {
+    .method-grid--four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .method-grid--four {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sector-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, .055);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.sector-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(15, 118, 110, .30);
+    box-shadow: 0 22px 54px rgba(15, 23, 42, .10);
+}
+
+.sector-icon {
+    display: inline-flex;
+    width: 52px;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: rgba(15, 118, 110, .10);
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.sector-list {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.sector-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink);
+}
+
+.sector-list i {
+    color: var(--primary);
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.speed-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 34px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 18px 48px rgba(15, 23, 42, .06);
+}
+
+.speed-card--featured {
+    border-color: rgba(15, 118, 110, .35);
+    background:
+        radial-gradient(circle at 90% 10%, rgba(15, 118, 110, .07), transparent 36%),
+        #FFFFFF;
+}
+
+.speed-badge {
+    display: inline-flex;
+    width: fit-content;
+    margin-bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(15, 118, 110, .10);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.speed-card--featured .speed-badge {
+    background: #0B1120;
+    color: #D7F64A;
+}
+
+.agro-rd-card {
+    padding: 32px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 18% 18%, rgba(215, 246, 74, .12), transparent 30%),
+        linear-gradient(135deg, #0B1120 0%, #102B27 100%);
+    color: #FFFFFF;
+}
+
+.agro-rd-card p {
+    color: rgba(255, 255, 255, .82);
+}
+
+.agro-future-line {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+    font-size: 14px;
+    color: rgba(255, 255, 255, .74);
+}
+
+.partner-strip {
+    max-width: 1040px;
+    margin: 28px auto 0;
+    padding: 28px 32px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, .05);
+}
+
+.footer-legal-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-legal-links a {
+    color: rgba(255, 255, 255, .78);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
+}
+
+.footer-legal-links a:hover {
+    color: #FFFFFF;
+    border-bottom-color: rgba(255, 255, 255, .5);
+}
+
+.legal-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.legal-content h2 {
+    margin-top: 2rem;
+    margin-bottom: .75rem;
+    font-size: 1.5rem;
+    color: var(--dark);
+}
+
+.legal-content p,
+.legal-content li {
+    color: #475569;
+    line-height: 1.75;
+}
+
+.form-rgpd-label {
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.form-rgpd-label a {
+    text-decoration: underline;
 }

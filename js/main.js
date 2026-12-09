@@ -66,10 +66,15 @@
             const formData = new FormData(form);
             const recipient = "kairon@kairontechnology.com";
             const name = (formData.get("name") || "").toString().trim();
+            const companyRole = (formData.get("company_role") || "").toString().trim();
             const email = (formData.get("email") || "").toString().trim();
+            const phone = (formData.get("phone") || "").toString().trim();
+            const sector = (formData.get("sector") || "").toString().trim();
             const service = (formData.get("service") || "").toString().trim();
+            const teamSize = (formData.get("team_size") || "").toString().trim();
             const subjectField = (formData.get("subject") || "").toString().trim();
             const message = (formData.get("message") || "").toString().trim();
+            const privacyCheckbox = form.querySelector('input[name="privacy_accepted"]');
             const source = (formData.get("source") || "Formulario web").toString().trim();
             const baseSubject = form.getAttribute("data-mail-subject") || "Consulta desde la web";
             const submitButton = form.querySelector('[type="submit"]');
@@ -85,24 +90,50 @@
             }
 
             const showStatus = function (text, isError) {
-                statusEl.classList.remove("text-success", "text-danger");
-                statusEl.classList.add(isError ? "text-danger" : "text-success");
+                statusEl.classList.remove("text-success", "text-danger", "text-white", "bg-dark", "p-2", "rounded");
+                if (isError) {
+                    statusEl.classList.add("text-danger");
+                } else {
+                    statusEl.classList.add("text-success");
+                }
+                if (form.closest(".bg-primary")) {
+                    statusEl.classList.remove("text-success", "text-danger");
+                    statusEl.classList.add("text-white", "bg-dark", "p-2", "rounded");
+                }
                 statusEl.textContent = text;
             };
 
-            if (!name || !email || !message || (form.elements.service && !service)) {
-                showStatus("Por favor, completa los campos obligatorios antes de enviar.", true);
+            if (
+                !name ||
+                !email ||
+                !message ||
+                (form.elements.company_role && !companyRole) ||
+                (form.elements.phone && !phone) ||
+                (form.elements.sector && !sector) ||
+                (form.elements.service && !service) ||
+                (form.elements.team_size && !teamSize)
+            ) {
+                showStatus("Por favor, completa todos los campos obligatorios antes de enviar.", true);
                 return;
             }
 
-            const subjectParts = [subjectField || service || baseSubject, name].filter(Boolean);
+            if (privacyCheckbox && !privacyCheckbox.checked) {
+                showStatus("Debes aceptar la Política de Privacidad antes de enviar la solicitud.", true);
+                return;
+            }
+
+            const subjectParts = [subjectField || service || baseSubject, companyRole || name].filter(Boolean);
             const bodyLines = [
-                "Nombre: " + name,
+                "Nombre y apellidos: " + name,
+                companyRole ? "Empresa y cargo: " + companyRole : "",
                 "Email: " + email,
-                service ? "Necesidad: " + service : "",
+                phone ? "Teléfono: " + phone : "",
+                sector ? "Sector: " + sector : "",
+                service ? "Necesidad principal: " + service : "",
+                teamSize ? "Tamaño de equipo: " + teamSize : "",
                 "Origen: " + source,
                 "",
-                "Mensaje:",
+                "Descripción de operativa o reto:",
                 message
             ].filter(function (line) {
                 return line !== "";

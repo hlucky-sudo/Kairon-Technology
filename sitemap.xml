@@ -5,32 +5,12 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://kairontechnology.com/about.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://kairontechnology.com/feature.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kairontechnology.com/service.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kairontechnology.com/price.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kairontechnology.com/quote.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kairontechnology.com/contact.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://kairontechnology.com/team.html</loc>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kairontechnology.com/team-john-marco.html</loc>
@@ -38,22 +18,30 @@
   </url>
   <url>
     <loc>https://kairontechnology.com/team-josue-marrin.html</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://kairontechnology.com/team-equipo-tecnico.html</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://kairontechnology.com/blog.html</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kairontechnology.com/detail.html</loc>
-    <priority>0.6</priority>
+    <loc>https://kairontechnology.com/team-javier-martin.html</loc>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kairontechnology.com/testimonial.html</loc>
-    <priority>0.6</priority>
+    <loc>https://kairontechnology.com/team-equipo-tecnico.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kairontechnology.com/contact.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kairontechnology.com/aviso-legal.html</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://kairontechnology.com/privacidad.html</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://kairontechnology.com/cookies.html</loc>
+    <priority>0.3</priority>
   </url>
 </urlset>

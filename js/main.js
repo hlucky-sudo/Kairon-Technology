@@ -103,16 +103,18 @@
                 statusEl.textContent = text;
             };
 
-            if (
-                !name ||
-                !message ||
-                (form.elements.email && !email) ||
-                (form.elements.company_role && !companyRole) ||
-                (form.elements.phone && !phone) ||
-                (form.elements.sector && !sector) ||
-                (form.elements.service && !service) ||
-                (form.elements.team_size && !teamSize)
-            ) {
+            // Validate required fields that exist in the form
+            const requiredFields = [
+                { key: "name", value: name },
+                { key: "company_role", value: companyRole },
+                { key: "phone", value: phone },
+                { key: "service", value: service }
+            ];
+            const missing = requiredFields.filter(function (f) {
+                return form.elements[f.key] && !f.value;
+            });
+
+            if (missing.length > 0 || (form.elements.message && !message)) {
                 showStatus("Por favor, completa todos los campos obligatorios antes de enviar.", true);
                 return;
             }
@@ -127,14 +129,12 @@
                 "Nombre y apellidos: " + name,
                 companyRole ? "Empresa y cargo: " + companyRole : "",
                 email ? "Email: " + email : "",
-                phone ? "Teléfono / WhatsApp / Telegram: " + phone : "",
+                phone ? "Teléfono / WhatsApp: " + phone : "",
                 sector ? "Sector o situación: " + sector : "",
-                service ? "Qué busca implantar: " + service : "",
+                service ? "Interés principal: " + service : "",
                 teamSize ? "Tamaño de equipo: " + teamSize : "",
                 "Origen: " + source,
-                "",
-                "Cuello de botella actual:",
-                message
+                message ? "\nDetalle adicional:\n" + message : ""
             ].filter(function (line) {
                 return line !== "";
             });
